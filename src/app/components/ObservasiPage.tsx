@@ -282,6 +282,7 @@ export function ObservasiPage({ topBar }: { topBar?: React.ReactNode }) {
         "wakil dekan",
         "tanda tangan",
         "pembantu pengelola",
+        "imas fatimah",
       ];
       return sigKeywords.some((kw) => text.includes(kw));
     };
@@ -1480,16 +1481,6 @@ export function ObservasiPage({ topBar }: { topBar?: React.ReactNode }) {
                           Rp {totalNilai.toLocaleString("id-ID")}
                         </span>
                       </div>
-                      {canEdit && (
-                        <button
-                          type="button"
-                          onClick={handleSave}
-                          disabled={saveLoading}
-                          className="px-4 py-2 bg-[#014285] hover:bg-[#022B5F] text-white font-bold rounded-xl shadow-sm transition-all"
-                        >
-                          Simpan Observasi Ruangan
-                        </button>
-                      )}
                     </div>
                   </div>
                 )}

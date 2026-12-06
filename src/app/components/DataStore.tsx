@@ -655,7 +655,7 @@ const SEED_ACTIVITY: ActivityLog[] = [
     pengguna: "Othniel Patrick Limbong",
     role: "Admin Sistem",
     menu: "Sistem",
-    aksi: "Login ke sistem Dashboard Aset SV IPB",
+    aksi: "Login ke sistem SIARA SV",
     target_type: "Sistem",
     target_id: "-",
     status: "Berhasil",

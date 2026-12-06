@@ -60,7 +60,31 @@ function GenericAvatar({ className }: { className?: string }) {
 function Logo({ className }: { className?: string }) {
   return (
     <div className={className || "w-14 h-14 shrink-0 flex items-center justify-center -ml-1"}>
-      <img src={svIpbLogo} alt="Manajemen Aset" className="w-full h-full object-contain" />
+      <img src={svIpbLogo} alt="SIARA SV" className="w-full h-full object-contain" />
+    </div>
+  );
+}
+
+// ── Sidebar Brand ─────────────────────────────────────────────────────────────
+function SidebarBrand({ onClick }: { onClick: () => void }) {
+  return (
+    <div
+      className="flex items-center gap-1.5 pl-1.5 -mr-3.5 mb-3.5 cursor-pointer rounded-lg hover:bg-gray-50 transition-colors"
+      style={{ fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }}
+      onClick={onClick}
+      title="Kembali ke Overview"
+    >
+      <Logo />
+      <div className="min-w-0">
+        <div className="text-[18px] font-bold text-[#022B5F] leading-[1.2] tracking-tight">
+          SIARA SV
+        </div>
+        <div className="text-[11px] font-normal leading-[14px] tracking-[-0.015em] text-[#52647A] mt-[3px]">
+          <span className="block whitespace-nowrap">Sistem Informasi Administrasi</span>
+          <span className="block whitespace-nowrap">dan Rekonsiliasi Aset</span>
+          <span className="block whitespace-nowrap">Sekolah Vokasi IPB University</span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -232,17 +256,7 @@ function Sidebar({
   if (isGuest) {
     return (
       <aside className="w-64 shrink-0 bg-white border-r border-gray-100 flex flex-col py-5 px-4 overflow-y-auto">
-        <div
-          className="flex items-center gap-2.5 px-2 mb-3 cursor-pointer rounded-lg hover:bg-gray-50 transition-colors"
-          onClick={() => setPage("ringkasan")}
-          title="Kembali ke Overview"
-        >
-          <Logo />
-          <div>
-            <div className="text-base font-bold text-gray-900 leading-tight">Aset SV IPB</div>
-            <div className="text-[11.5px] text-gray-400 mt-0.5 leading-tight">Manajemen Aset</div>
-          </div>
-        </div>
+        <SidebarBrand onClick={() => setPage("ringkasan")} />
 
         {/* Guest login button */}
         <UserProfileMenu setPage={setPage} onOpenAuth={onOpenAuth} isGuest />
@@ -322,17 +336,7 @@ function Sidebar({
     return (
       <aside className="w-64 shrink-0 bg-white border-r border-gray-100 flex flex-col py-5 px-4 overflow-y-auto">
         {/* Brand — klik logo kembali ke Overview */}
-        <div
-          className="flex items-center gap-2.5 px-2 mb-3 cursor-pointer rounded-lg hover:bg-gray-50 transition-colors"
-          onClick={() => setPage("ringkasan")}
-          title="Kembali ke Overview"
-        >
-          <Logo />
-          <div>
-            <div className="text-base font-bold text-gray-900 leading-tight">Aset SV IPB</div>
-            <div className="text-[11.5px] text-gray-400 mt-0.5 leading-tight">Manajemen Aset</div>
-          </div>
-        </div>
+        <SidebarBrand onClick={() => setPage("ringkasan")} />
 
         {/* User profile & logout */}
         <UserProfileMenu setPage={setPage} onOpenAuth={onOpenAuth} isGuest={false} />
@@ -348,17 +352,7 @@ function Sidebar({
   return (
     <aside className="w-64 shrink-0 bg-white border-r border-gray-100 flex flex-col py-5 px-4 overflow-y-auto">
       {/* Brand — klik logo kembali ke Overview */}
-      <div
-        className="flex items-center gap-2.5 px-2 mb-3 cursor-pointer rounded-lg hover:bg-gray-50 transition-colors"
-        onClick={() => setPage("ringkasan")}
-        title="Kembali ke Overview"
-      >
-        <Logo />
-        <div>
-          <div className="text-base font-bold text-gray-900 leading-tight">Aset SV IPB</div>
-          <div className="text-[11.5px] text-gray-400 mt-0.5 leading-tight">Manajemen Aset</div>
-        </div>
-      </div>
+      <SidebarBrand onClick={() => setPage("ringkasan")} />
 
       {/* User profile — top of sidebar, matches reference layout */}
       <UserProfileMenu setPage={setPage} onOpenAuth={onOpenAuth} isGuest={false} />
@@ -648,14 +642,14 @@ function ShareModal({ open, onClose }: { open: boolean; onClose: () => void }) {
             <label className="block text-xs font-medium text-gray-500 mb-2">Bagikan Via</label>
             <div className="flex gap-2">
               <a
-                href={`https://wa.me/?text=${encodeURIComponent("Lihat dashboard Aset SV IPB: " + shareUrl)}`}
+                href={`https://wa.me/?text=${encodeURIComponent("Lihat SIARA SV: " + shareUrl)}`}
                 target="_blank" rel="noopener noreferrer"
                 className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 bg-green-50 border border-green-200 text-green-700 rounded-lg text-xs font-semibold hover:bg-green-100 transition-colors"
               >
                 <MessageSquare size={14} /> WhatsApp
               </a>
               <a
-                href={`mailto:?subject=Dashboard Aset SV IPB&body=Akses dashboard di: ${shareUrl}`}
+                href={`mailto:?subject=SIARA SV - Sistem Informasi Administrasi dan Rekonsiliasi Aset&body=Akses SIARA SV di: ${shareUrl}`}
                 className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 bg-blue-50 border border-blue-200 text-blue-700 rounded-lg text-xs font-semibold hover:bg-blue-100 transition-colors"
               >
                 <Send size={14} /> Email
@@ -676,7 +670,7 @@ function AIPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [view, setView] = useState<"chat" | "history">("chat");
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([
-    { id: 1, role: "ai", text: `Halo ${userName}! Saya AI Assistant Aset SV IPB. Ada yang bisa saya bantu terkait manajemen aset hari ini?` }
+    { id: 1, role: "ai", text: `Halo ${userName}! Saya AI Assistant SIARA SV. Ada yang bisa saya bantu terkait manajemen aset hari ini?` }
   ]);
 
   const [history, setHistory] = useState([
@@ -1766,7 +1760,7 @@ function MainContent({ page, onOpenAuth }: { page: string; onOpenAuth: (mode?: A
         <div className="px-8 py-6 space-y-6">
           <div>
             <h1 className="text-2xl font-bold text-[#022B5F] mb-1">Preferensi</h1>
-            <p className="text-sm text-gray-500">Sesuaikan pengalaman penggunaan dashboard dan notifikasi Aset SV IPB Anda.</p>
+            <p className="text-sm text-gray-500">Sesuaikan pengalaman penggunaan dashboard dan notifikasi SIARA SV Anda.</p>
           </div>
           
           <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
@@ -1873,7 +1867,7 @@ function MainContent({ page, onOpenAuth }: { page: string; onOpenAuth: (mode?: A
         <div className="px-8 py-6 space-y-6">
           <div>
             <h1 className="text-2xl font-bold text-[#022B5F] mb-1">Panduan Pengguna</h1>
-            <p className="text-sm text-gray-500">Pelajari cara menggunakan setiap fitur di aplikasi Manajemen Aset SV IPB secara optimal.</p>
+            <p className="text-sm text-gray-500">Pelajari cara menggunakan setiap fitur di aplikasi SIARA SV secara optimal.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -2190,7 +2184,7 @@ function AppContent() {
             <div className="p-3 border-b border-gray-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Logo className="w-8 h-8 shrink-0 flex items-center justify-center" />
-                <span className="text-xs font-bold text-gray-900">Aset SV IPB</span>
+                <span className="text-xs font-bold text-gray-900">SIARA SV</span>
               </div>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
@@ -2226,7 +2220,7 @@ function AppContent() {
           </button>
           <div className="flex items-center gap-1.5">
             <Logo className="w-6 h-6 shrink-0 flex items-center justify-center" />
-            <span className="text-xs font-black text-slate-800">Aset SV IPB</span>
+            <span className="text-xs font-black text-slate-800">SIARA SV</span>
           </div>
         </div>
 

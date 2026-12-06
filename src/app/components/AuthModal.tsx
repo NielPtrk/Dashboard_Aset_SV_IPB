@@ -153,10 +153,10 @@ export function AuthModal({
             SEKOLAH VOKASI · IPB UNIVERSITY
           </span>
           <h1 className="text-[19px] font-bold text-[#0F172A] leading-tight mt-1">
-            Dashboard Aset SV IPB
+            SIARA SV
           </h1>
           <p className="text-xs text-[#64748B] mt-1">
-            Sistem Informasi Pengelolaan &amp; Inventarisasi Aset
+            Sistem Informasi Administrasi dan Rekonsiliasi Aset
           </p>
         </div>
 

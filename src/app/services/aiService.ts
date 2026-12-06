@@ -20,7 +20,7 @@ const SAFETY_SETTINGS = [
   { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
 ];
 
-const SYSTEM_PROMPT = `Anda adalah Asisten AI Manajemen Aset SV IPB. Anda membantu pengguna memahami data aset,
+const SYSTEM_PROMPT = `Anda adalah Asisten AI SIARA SV (Sistem Informasi Administrasi dan Rekonsiliasi Aset Sekolah Vokasi IPB University). Anda membantu pengguna memahami data aset,
 menjelaskan kondisi aset, memberikan rekomendasi pemeliharaan, dan menjawab pertanyaan terkait pengelolaan
 aset Sekolah Vokasi IPB. Jawab dengan bahasa Indonesia yang profesional dan ringkas.`;
 

@@ -610,7 +610,7 @@ function ActivityDetailModal({
         {/* Modal Footer */}
         <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           <span className="text-xs text-slate-400">
-            Audit Trail Dashboard Aset SV IPB • Dicatat Otomatis
+            Audit Trail SIARA SV • Dicatat Otomatis
           </span>
           <button
             onClick={onClose}

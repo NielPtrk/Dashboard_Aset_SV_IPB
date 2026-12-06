@@ -77,7 +77,7 @@ export function LockedPage({
 
         {/* Footer Note */}
         <p className="mt-8 text-[11px] text-slate-400">
-          Sistem Manajemen Aset • Sekolah Vokasi Institut Pertanian Bogor
+          SIARA SV • Sistem Informasi Administrasi dan Rekonsiliasi Aset Sekolah Vokasi IPB University
         </p>
       </div>
     </main>

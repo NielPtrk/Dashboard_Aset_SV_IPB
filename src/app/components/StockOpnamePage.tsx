@@ -1328,7 +1328,7 @@ export function StockOpnamePage({ topBar }: { topBar?: React.ReactNode }) {
             <h1 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
               <ClipboardList className="text-blue-600 shrink-0" size={24} /> Stock Opname Aset
             </h1>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">Sistem Audit Fisik Periodik & Pendataan Lokasi Aset SV IPB</p>
+            <p className="text-xs text-slate-500 font-medium mt-0.5">Sistem Audit Fisik Periodik & Pendataan Lokasi SIARA SV</p>
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto">
             <div className="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
