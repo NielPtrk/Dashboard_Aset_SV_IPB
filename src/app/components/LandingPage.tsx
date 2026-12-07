@@ -11,10 +11,10 @@ function HeroIllustration() {
     <div className="relative flex items-center justify-center w-full max-w-[440px] mx-auto select-none">
       {/* Subtle radial glow */}
       <div
-        className="absolute inset-4 rounded-full pointer-events-none"
+        className="absolute inset-4 rounded-full pointer-events-none animate-[siaraPulse_7s_ease-in-out_infinite]"
         style={{
           background:
-            "radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(20,100,246,0.06) 50%, transparent 72%)",
+            "radial-gradient(circle, rgba(59,130,246,0.25) 0%, rgba(20,100,246,0.07) 50%, transparent 72%)",
         }}
       />
 
@@ -22,19 +22,21 @@ function HeroIllustration() {
         viewBox="0 0 420 340"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto relative z-10 drop-shadow-[0_24px_48px_rgba(3,10,28,0.45)]"
+        className="w-full h-auto relative z-10 drop-shadow-[0_24px_48px_rgba(3,10,28,0.45)] animate-[siaraFloat_6s_ease-in-out_infinite]"
         aria-hidden="true"
       >
-        {/* Concentric orbit rings */}
-        <circle cx="215" cy="170" r="152" stroke="rgba(148,197,255,0.12)" strokeWidth="1" />
-        <circle cx="215" cy="170" r="118" stroke="rgba(148,197,255,0.16)" strokeWidth="1" />
+        {/* Concentric orbit rings (slow subtle rotation) */}
+        <g style={{ transformOrigin: "215px 170px" }} className="animate-[siaraSpinSlow_48s_linear_infinite]">
+          <circle cx="215" cy="170" r="152" stroke="rgba(148,197,255,0.14)" strokeWidth="1" strokeDasharray="4 6" />
+          <circle cx="96" cy="96" r="3" fill="#93C5FD" fillOpacity="0.7" />
+          <circle cx="346" cy="242" r="3" fill="#60A5FA" fillOpacity="0.6" />
+        </g>
+        <g style={{ transformOrigin: "215px 170px" }} className="animate-[siaraSpinReverse_36s_linear_infinite]">
+          <circle cx="215" cy="170" r="118" stroke="rgba(148,197,255,0.18)" strokeWidth="1" />
+          <circle cx="348" cy="108" r="2.5" fill="#93C5FD" fillOpacity="0.5" />
+          <circle cx="76" cy="236" r="2.5" fill="#93C5FD" fillOpacity="0.45" />
+        </g>
         <circle cx="215" cy="170" r="84" stroke="rgba(148,197,255,0.14)" strokeWidth="1" />
-
-        {/* Orbit dots */}
-        <circle cx="96" cy="96" r="3" fill="#93C5FD" fillOpacity="0.65" />
-        <circle cx="348" cy="108" r="2.5" fill="#93C5FD" fillOpacity="0.45" />
-        <circle cx="346" cy="242" r="3" fill="#60A5FA" fillOpacity="0.55" />
-        <circle cx="76" cy="236" r="2.5" fill="#93C5FD" fillOpacity="0.4" />
 
         {/* Isometric base platform */}
         <path
@@ -130,17 +132,14 @@ const FEATURES = [
   {
     icon: BarChart3,
     title: "Overview",
-    description: "Ringkasan nilai perolehan, populasi aset, dan sebaran kampus.",
   },
   {
     icon: MapPin,
     title: "Lokasi & Ruangan",
-    description: "Pemetaan inventaris per kampus, gedung, hingga unit ruangan.",
   },
   {
     icon: ClipboardCheck,
     title: "Stock Opname",
-    description: "Verifikasi kondisi fisik aset secara periodik dan terstruktur.",
   },
 ];
 
@@ -157,6 +156,32 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
       className="min-h-screen flex flex-col bg-white text-slate-900 overflow-y-auto"
       style={{ fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }}
     >
+      <style>{`
+        @keyframes siaraDriftOne {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(32px, -22px, 0) scale(1.08); }
+        }
+        @keyframes siaraDriftTwo {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(-28px, 20px, 0) scale(1.06); }
+        }
+        @keyframes siaraFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
+        }
+        @keyframes siaraPulse {
+          0%, 100% { opacity: 0.75; transform: scale(0.98); }
+          50% { opacity: 1; transform: scale(1.04); }
+        }
+        @keyframes siaraSpinSlow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes siaraSpinReverse {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+      `}</style>
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -223,7 +248,33 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
             "linear-gradient(135deg, #06183A 0%, #0B2454 55%, #07193C 100%)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+        {/* Animated Ambient Navy Background */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          {/* Soft subtle grid */}
+          <div
+            className="absolute inset-0 opacity-[0.06]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(148,197,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,197,255,0.6) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+            }}
+          />
+          {/* Drifting ambient glow orbs */}
+          <div
+            className="absolute -top-24 -left-20 w-[420px] h-[420px] rounded-full blur-3xl opacity-35 animate-[siaraDriftOne_14s_ease-in-out_infinite]"
+            style={{
+              background: "radial-gradient(circle, rgba(37,99,235,0.55) 0%, rgba(15,39,84,0) 70%)",
+            }}
+          />
+          <div
+            className="absolute -bottom-28 right-[12%] w-[460px] h-[460px] rounded-full blur-3xl opacity-30 animate-[siaraDriftTwo_18s_ease-in-out_infinite]"
+            style={{
+              background: "radial-gradient(circle, rgba(56,189,248,0.4) 0%, rgba(11,36,84,0) 70%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
           {/* Left Content */}
           <div className="lg:col-span-6 space-y-5 text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-blue-200 text-[11px] font-semibold tracking-wider uppercase">
@@ -259,31 +310,21 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
       </section>
 
       {/* Fitur Sistem Section */}
-      <section id="tentang" className="bg-white py-10 sm:py-12 flex-1">
+      <section id="tentang" className="bg-white py-8 sm:py-10 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
-            <div className="shrink-0">
-              <h2 className="text-lg font-bold text-slate-900">Fitur Sistem</h2>
-              <p className="text-xs text-slate-500 mt-1 max-w-[200px]">
-                Modul utama pengelolaan aset Sekolah Vokasi IPB University.
-              </p>
-            </div>
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+            <h2 className="text-lg font-bold text-slate-900 shrink-0">Fitur Sistem</h2>
 
             <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {FEATURES.map(({ icon: Icon, title, description }) => (
+              {FEATURES.map(({ icon: Icon, title }) => (
                 <div
                   key={title}
-                  className="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-blue-200 hover:shadow-sm transition-all flex items-start gap-3.5"
+                  className="bg-white border border-slate-200/80 rounded-xl px-4 py-3.5 hover:border-blue-200 hover:shadow-sm transition-all flex items-center gap-3.5"
                 >
                   <div className="w-9 h-9 rounded-lg bg-blue-50 text-[#1464F6] flex items-center justify-center shrink-0">
                     <Icon size={18} />
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-slate-800">{title}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                      {description}
-                    </p>
-                  </div>
+                  <h3 className="text-sm font-bold text-slate-800">{title}</h3>
                 </div>
               ))}
             </div>
