@@ -51,8 +51,9 @@ apiClient.interceptors.response.use(
     const original = err.config as typeof err.config & { _retry?: boolean };
     const status = err.response?.status;
 
-    // Check if error is 401 Unauthorized
-    if (status === 401 && !original._retry && !original.url?.includes("/auth/login") && !original.url?.includes("/auth/refresh")) {
+    // Check if error is 401 Unauthorized (only trigger session expiry if user had an active token)
+    const hadAuthHeader = Boolean(original.headers?.Authorization);
+    if (status === 401 && hadAuthHeader && !original._retry && !original.url?.includes("/auth/login") && !original.url?.includes("/auth/refresh")) {
       original._retry = true;
       const refreshToken = typeof window !== "undefined" ? localStorage.getItem("refresh_token") : null;
 

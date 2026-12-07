@@ -17,6 +17,7 @@ import { OverviewPage } from "./components/OverviewPage";
 import { AsetDataTable } from "./components/AsetDataTable";
 import { EksekutifPage, DashSubPageFull } from "./components/DashboardPages";
 import { PICPage } from "./components/PICPage";
+import { LandingPage } from "./components/LandingPage";
 import asistenAiLogo from "../imports/Asisten_AI_Aset_SV_IPB.png";
 import svIpbLogo from "../imports/Aset_IPB_Logo.png";
 import {
@@ -136,7 +137,6 @@ function UserProfileMenu({
     setOpen(false);
     await authService.logout();
     showToast("Anda telah keluar dari sesi sistem", "info");
-    onOpenAuth("login");
   };
 
   // Guest: show login prompt button instead of profile menu
@@ -2123,24 +2123,7 @@ function AppContent() {
     setAuthModalOpen(true);
   }, []);
 
-  // Auto-open login popup if user has no session on first load
   const { currentUser } = useDataStore();
-  const [hasPromptedAuth, setHasPromptedAuth] = useState(false);
-  useEffect(() => {
-    if (hasPromptedAuth) return;
-    const token = localStorage.getItem("access_token");
-    if (!token && !currentUser) {
-      // Small delay so app has time to render before showing modal
-      const t = setTimeout(() => {
-        setAuthModalMode("login");
-        setAuthModalOpen(true);
-        setHasPromptedAuth(true);
-      }, 400);
-      return () => clearTimeout(t);
-    } else {
-      setHasPromptedAuth(true);
-    }
-  }, [currentUser, hasPromptedAuth]);
 
   // Route Guard for role Pimpinan: redirect to Overview if on forbidden page
   useEffect(() => {
@@ -2163,6 +2146,20 @@ function AppContent() {
   }, [handleOpenAuth]);
 
   const isGuest = !currentUser && !localStorage.getItem("access_token");
+
+  if (isGuest) {
+    return (
+      <>
+        <LandingPage onLoginClick={() => handleOpenAuth("login")} />
+        <ToastContainer />
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          initialMode={authModalMode}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="flex h-screen w-full bg-white overflow-hidden relative font-sans">
