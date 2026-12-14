@@ -7,13 +7,14 @@ import {
   RefreshCw, FileText, ArrowUpRight, XCircle, Download,
   Search, Filter, Info, ShieldCheck, Activity, Upload,
   Layers, HelpCircle, Plus, Trash2, Edit2, Edit, X, Check,
-  DoorClosed, LayoutGrid, Map as MapIcon, SlidersHorizontal, ChevronsUpDown, MoreHorizontal
+  DoorClosed, LayoutGrid, Map as MapIcon, SlidersHorizontal, ChevronsUpDown, MoreHorizontal, QrCode
 } from "lucide-react";
 import { useDataStore, type RuanganData, type StockOpnameRecord, getOpnameStatus, getMaintenanceStatus, computeReplacementPriority } from "./DataStore";
 import { SEED_RUANGAN } from "./ruanganSeed";
 import { exportToExcel } from "./excelUtils";
 import { buildAssetRoomMap } from "./assetRoomMatcher";
 import { useApp } from "./AppContext";
+import { BarcodeModal } from "./BarcodeScanner";
 
 // ── Formatting helpers ───────────────────────────────────────────────────────
 const fmtNum = (n: number) => n.toLocaleString("id-ID");
@@ -4165,6 +4166,12 @@ function LokasiKampusContent({ page, tab, onTabChange }: { page: string; tab: st
 
   const totalSelectedRoomAssetsCount = selectedRoomBmnAssets.length + selectedRoomObsItems.length;
 
+  const [selectedBarcodeAsset, setSelectedBarcodeAsset] = useState<{
+    code: string;
+    name: string;
+    location?: string;
+  } | null>(null);
+
   const [expandedGedung, setExpandedGedung] = useState<Record<string, boolean>>({});
 
   const toggleGedung = (gedungName: string) => {
@@ -4791,11 +4798,24 @@ function LokasiKampusContent({ page, tab, onTabChange }: { page: string; tab: st
             ) : (
               <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                 {selectedRoomBmnAssets.map(a => (
-                  <div key={a.id} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 hover:border-blue-200 transition-colors text-xs">
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedBarcodeAsset({
+                        code: a.id,
+                        name: a.nama,
+                        location: `${namaKampus} · ${selectedRoomData.nama}`,
+                      })
+                    }
+                    title="Klik untuk menampilkan barcode aset"
+                    className="w-full text-left flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 hover:bg-blue-50/40 hover:border-blue-300 transition-colors text-xs cursor-pointer group"
+                  >
                     <div className="min-w-0 pr-2">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[9px] font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">BMN</span>
                         <span className="text-[11px] font-mono text-slate-400">{a.kode}</span>
+                        <QrCode size={12} className="text-slate-300 group-hover:text-blue-600 transition-colors shrink-0" />
                       </div>
                       <p className="font-bold text-slate-800 truncate mt-0.5">{a.nama}</p>
                     </div>
@@ -4805,25 +4825,41 @@ function LokasiKampusContent({ page, tab, onTabChange }: { page: string; tab: st
                       </span>
                       <span className="text-[10px] text-slate-400 block">{a.kondisi}</span>
                     </div>
-                  </div>
+                  </button>
                 ))}
-                {selectedRoomObsItems.map((o, idx) => (
-                  <div key={o.id || idx} className="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/40 border border-rose-100 hover:border-rose-200 transition-colors text-xs">
-                    <div className="min-w-0 pr-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[9px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded">Observasi</span>
-                        <span className="text-[11px] font-mono text-rose-900">{o.nup ? `NUP ${o.nup}` : o.kodeBarang || "OBS"}</span>
+                {selectedRoomObsItems.map((o, idx) => {
+                  const obsCode = String(o.kodeBarang || o.nup || o.id || `OBS-${idx + 1}`);
+                  return (
+                    <button
+                      key={o.id || idx}
+                      type="button"
+                      onClick={() =>
+                        setSelectedBarcodeAsset({
+                          code: obsCode,
+                          name: o.namaBarang,
+                          location: `${namaKampus} · ${selectedRoomData.nama} (Observasi)`,
+                        })
+                      }
+                      title="Klik untuk menampilkan barcode aset"
+                      className="w-full text-left flex items-center justify-between p-2.5 rounded-xl bg-rose-50/40 border border-rose-100 hover:bg-rose-50 hover:border-rose-300 transition-colors text-xs cursor-pointer group"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[9px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded">Observasi</span>
+                          <span className="text-[11px] font-mono text-rose-900">{o.nup ? `NUP ${o.nup}` : o.kodeBarang || "OBS"}</span>
+                          <QrCode size={12} className="text-rose-300 group-hover:text-rose-600 transition-colors shrink-0" />
+                        </div>
+                        <p className="font-bold text-slate-800 truncate mt-0.5">{o.namaBarang}</p>
                       </div>
-                      <p className="font-bold text-slate-800 truncate mt-0.5">{o.namaBarang}</p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-bold text-slate-900 block">
-                        {Number(o.jumlahHarga) > 0 ? `Rp ${(Number(o.jumlahHarga) / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt` : "Rp 0"}
-                      </span>
-                      <span className="text-[10px] text-rose-700 font-semibold block">{o.kondisi || "Baik"}</span>
-                    </div>
-                  </div>
-                ))}
+                      <div className="text-right shrink-0">
+                        <span className="font-bold text-slate-900 block">
+                          {Number(o.jumlahHarga) > 0 ? `Rp ${(Number(o.jumlahHarga) / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt` : "Rp 0"}
+                        </span>
+                        <span className="text-[10px] text-rose-700 font-semibold block">{o.kondisi || "Baik"}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -4843,6 +4879,14 @@ function LokasiKampusContent({ page, tab, onTabChange }: { page: string; tab: st
   // ── Modals JSX ────────────────────────────────────────────────────────────────
   const modals = (
     <>
+      {selectedBarcodeAsset && (
+        <BarcodeModal
+          assetCode={selectedBarcodeAsset.code}
+          assetName={selectedBarcodeAsset.name}
+          location={selectedBarcodeAsset.location}
+          onClose={() => setSelectedBarcodeAsset(null)}
+        />
+      )}
       {/* ── Modal Tambah Gedung ── */}
       {isAddGedungOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">

@@ -13,6 +13,7 @@ import {
   Trash2
 } from "lucide-react";
 import { AssetCameraModal } from "./AssetCameraModal";
+import { BarcodeScanner } from "./BarcodeScanner";
 
 type SOTab = "Daftar Aset" | "Ruangan" | "Perpindahan" | "Laporan" | "Pengaturan";
 
@@ -209,6 +210,7 @@ export function StockOpnamePage({ topBar }: { topBar?: React.ReactNode }) {
   // Barcode Scan / Quick Search State
   const [barcodeSearchQ, setBarcodeSearchQ] = useState("");
   const [barcodeMatchAsset, setBarcodeMatchAsset] = useState<Asset | null>(null);
+  const [showCameraScanner, setShowCameraScanner] = useState(false);
 
   // Incomplete room closure state (Ruangan Selesai Tidak Lengkap)
   const [incompleteRooms, setIncompleteRooms] = useState<Record<string, IncompleteClosedRoom>>(loadIncompleteRoomsFromStorage);
@@ -1304,14 +1306,23 @@ export function StockOpnamePage({ topBar }: { topBar?: React.ReactNode }) {
   };
 
   // Search Asset for SO
-  const handleBarcodeSearch = () => {
-    const q = barcodeSearchQ.trim();
+  const handleBarcodeSearch = (codeOverride?: string) => {
+    const q = (codeOverride ?? barcodeSearchQ).trim();
     if (!q) return;
-    const match = store.assets.find(a => a.id === q || a.kode_tag_aset === q);
+    if (codeOverride !== undefined) {
+      setBarcodeSearchQ(q);
+    }
+    const qLower = q.toLowerCase();
+    const match = store.assets.find((a) => {
+      const id = String(a.id || "").trim().toLowerCase();
+      const tag = String(a.kode_tag_aset || "").trim().toLowerCase();
+      const kodeBarang = String((a as any).KodeBarang || (a as any).kode_barang || "").trim().toLowerCase();
+      return id === qLower || (tag && tag === qLower) || (kodeBarang && kodeBarang === qLower);
+    });
     if (match) {
       setBarcodeMatchAsset(match);
     } else {
-      alert("Aset tidak ditemukan. Silakan periksa kembali kode.");
+      alert(`Aset dengan kode "${q}" tidak ditemukan. Silakan periksa kembali kode.`);
       setBarcodeMatchAsset(null);
     }
   };
@@ -1890,19 +1901,54 @@ export function StockOpnamePage({ topBar }: { topBar?: React.ReactNode }) {
 
                 {/* Inline Barcode Search Area */}
                 <div id="barcode-scanner-box" className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                  <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                    <QrCode size={18} className="text-amber-500 shrink-0" /> SO Cepat via Scan Barcode
-                  </h3>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
+                      <QrCode size={18} className="text-amber-500 shrink-0" /> SO Cepat via Scan Barcode
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setShowCameraScanner((prev) => !prev)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer self-start sm:self-auto ${
+                        showCameraScanner
+                          ? "bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"
+                          : "bg-amber-500 hover:bg-amber-600 text-white shadow-sm"
+                      }`}
+                    >
+                      <Camera size={14} />
+                      {showCameraScanner ? "Tutup Kamera" : "Scan Kamera / Upload"}
+                    </button>
+                  </div>
+
+                  {showCameraScanner && (
+                    <div className="max-w-lg">
+                      <BarcodeScanner
+                        active={showCameraScanner}
+                        onClose={() => setShowCameraScanner(false)}
+                        onScan={(result) => {
+                          setShowCameraScanner(false);
+                          handleBarcodeSearch(result.value);
+                        }}
+                      />
+                    </div>
+                  )}
+
                   <div className="flex flex-col sm:flex-row gap-2 max-w-md">
                     <input
                       type="text"
                       placeholder="Masukkan Kode Aset / No Tag..."
                       value={barcodeSearchQ}
                       onChange={(e) => setBarcodeSearchQ(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleBarcodeSearch();
+                        }
+                      }}
                       className="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-blue-500 transition-all font-medium"
                     />
                     <button
-                      onClick={handleBarcodeSearch}
+                      type="button"
+                      onClick={() => handleBarcodeSearch()}
                       className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs uppercase px-5 py-2.5 rounded-xl transition-all cursor-pointer"
                     >
                       Cari

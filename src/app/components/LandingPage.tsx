@@ -310,8 +310,8 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
       </section>
 
       {/* Fitur Sistem Section */}
-      <section id="tentang" className="bg-white py-8 sm:py-10 flex-1">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section id="tentang" className="bg-white py-8 sm:py-10 flex-1 flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
           <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
             <h2 className="text-lg font-bold text-slate-900 shrink-0">Fitur Sistem</h2>
 
@@ -331,14 +331,6 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
           </div>
         </div>
       </section>
-
-      {/* Subtle Footer */}
-      <footer className="border-t border-slate-100 bg-slate-50/50 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-          <span>SIARA SV — Sekolah Vokasi IPB University</span>
-          <span>Masuk dengan akun terdaftar untuk mengakses sistem.</span>
-        </div>
-      </footer>
     </div>
   );
 }
